@@ -53,35 +53,6 @@
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-  // Order slip: tapping a board panel prints a line on the slip
-  const names = { burger: "Burger", grill: "From the grill", chicken: "Chicken", pizza: "Pizza", wrap: "Wrap", peri: "Peri-peri" };
-  const list = document.getElementById("slip-list");
-  const clear = document.getElementById("slip-clear");
-  const call = document.getElementById("slip-call");
-  const picked = new Set();
-  const render = () => {
-    list.innerHTML = "";
-    if (!picked.size) {
-      list.innerHTML = '<li class="slip-empty">Tap the panels above to add what you fancy.</li>';
-      call.textContent = "Call 020 3876 0868";
-    } else {
-      picked.forEach((k) => { const li = document.createElement("li"); li.textContent = names[k]; list.appendChild(li); });
-      call.textContent = "Call to order these";
-    }
-    clear.hidden = !picked.size;
-  };
-  document.querySelectorAll(".panel").forEach((p) => p.addEventListener("click", () => {
-    const k = p.dataset.item;
-    if (picked.has(k)) picked.delete(k); else picked.add(k);
-    p.setAttribute("aria-pressed", String(picked.has(k)));
-    render();
-  }));
-  clear.addEventListener("click", () => {
-    picked.clear();
-    document.querySelectorAll(".panel").forEach((p) => p.setAttribute("aria-pressed", "false"));
-    render();
-  });
-
   // Phone order bar appears once the hero has scrolled away
   const bar = document.querySelector(".orderbar");
   new IntersectionObserver(([en]) => bar.classList.toggle("show", !en.isIntersecting), { threshold: 0.05 }).observe(document.querySelector(".window"));
